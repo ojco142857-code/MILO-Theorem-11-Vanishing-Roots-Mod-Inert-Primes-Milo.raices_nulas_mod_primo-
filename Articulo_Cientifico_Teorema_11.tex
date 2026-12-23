@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\refstepcounter{tablacnt}\par\vspace{0.35em}\noindent\textbf{Tabla \thetablacnt:} #1\par\vspace{0.6em}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Anulaci\'on de ra\'ices opuestas m\'odulo primos inertes $p \equiv 3 \pmod{4}$ y descenso de valuaci\'on}\\[0.55em]
+{\large Teorema \#11 del \'Indice Maestro de MILO (\path{Milo.raices_nulas_mod_primo})}\\[0.65em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia $\cdot$ \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\vspace{0.5em}
+\begin{abstract}
+En la teor\'ia aritm\'etica de los cuadrados m\'agicos $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos, distintos y primitivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3E$), el descenso sobre factores primos inertes $p \equiv 3 \pmod{4}$ elimina cualquier divisor primo $p \equiv 3 \pmod{4}$ de las parejas opuestas $x^2 + y^2 = 2E$. El Teorema \#11 de MILO (\path{Milo.raices_nulas_mod_primo}) formaliza el paso base de este descenso en el cuerpo finito $\mathbb{Z}/p\mathbb{Z}$: si $p$ es primo con $p \equiv 3 \pmod{4}$ y $x^2 + y^2 = 0$ en $\mathbb{Z}/p\mathbb{Z}$, entonces necesariamente $x = 0$ e $y = 0$. En este art\'iculo desarrollamos su levantamiento entero, el descenso inductivo a cualquier profundidad impar $p^{2k+1}$, su aplicaci\'on directa a la ecuaci\'on de pareja m\'agica $x^2 + y^2 = 2e$, los contraejemplos que acreditan la necesidad exacta de $p \equiv 3 \pmod{4}$ (para $p \in \{2, 5, 13, 17\}$) y la verificaci\'on completa en Lean 4.36.0 + Mathlib y SymPy 1.14.0.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3 \times 3$, primos inertes $p \equiv 3 \pmod{4}$, residuo cuadr\'atico $-1$, descenso de Fermat, sumas de dos cuadrados, Lean 4, Mathlib, proyecto MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema abierto del cuadrado m\'agico de cuadrados $3 \times 3$ busca nueve enteros estrictamente positivos, distintos y primitivos, todos de la forma $+z^2$ con $z \in \mathbb{Z}_{>0}$, cuyas ocho l\'ineas m\'agicas sumen $3E$. Su estudio aritm\'etico y geom\'etrico enlaza el descenso diof\'antico cl\'asico con curvas el\'ipticas y superficies algebraicas, tal como documentan Bremner~\cite{bremner1999}, Cain~\cite{cain2019}, Rome y Yamagishi~\cite{romeyamagishi2023} y Auel y Singer~\cite{auelsinger2024}.
+
+En la arquitectura formal del proyecto MILO, los niveles $N_1$ y $N_2$ est\'an completamente cerrados en Lean 4 + Mathlib, mientras que $N_3$ es el frente activo. Para reducir el centro primitivo $E = c^2$ a productos exclusivamente de primos congruentes con $1 \pmod{4}$ (los primos que se descomponen en el anillo de enteros gaussianos $\mathbb{Z}[i]$), el primer eslab\'on indispensable es descartar los primos inertes $p \equiv 3 \pmod{4}$. Ese es precisamente el papel del Teorema \#11 (\path{Milo.raices_nulas_mod_primo}), situado en el m\'odulo fundacional \path{FORMAL/CentroYCobertura.lean} (l\'ineas 26--35).
+
+\medskip
+\noindent\textbf{Teorema \#11 (\path{Milo.raices_nulas_mod_primo}).}
+\emph{Sea $p$ un n\'umero primo con $p \equiv 3 \pmod{4}$, y sean $x, y \in \mathbb{Z}/p\mathbb{Z}$ tales que $x^2 + y^2 = 0$. Entonces}
+$$x = 0 \qquad \text{y} \qquad y = 0.$$
+
+\noindent\textbf{Extensi\'on estructural certificada.}
+A partir del Teorema \#11 se demuestran formalmente: (i) el levantamiento entero $p \mid x^2 + y^2 \implies p \mid x \land p \mid y \land p^2 \mid x^2 + y^2$; (ii) el descenso inductivo a profundidad arbitraria $p^{2k+1} \mid x^2 + y^2 \implies p^{k+1} \mid x \land p^{k+1} \mid y \land p^{2k+2} \mid x^2 + y^2$; (iii) el descenso sobre toda pareja m\'agica $x^2 + y^2 = 2e$ con $p \mid e \implies p \mid x, y$ y $p^2 \mid e$; (iv) la necesidad exacta de $p \equiv 3 \pmod{4}$ mediante contraejemplos en $p \in \{2, 5, 13, 17\}$; y (v) las instancias expl\'icitas para $p \in \{3, 7, 11, 19\}$.
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#11 y sus motores cierran incondicionalmente el mecanismo de anulaci\'on y descenso de valuaci\'on para todo primo inerte $p \equiv 3 \pmod{4}$ sobre sumas de dos cuadrados y parejas opuestas $x^2 + y^2 = 2e$. No resuelven por s\'i solos el cierre global de $N_3$ ni el problema abierto $9/9$ para centros con $\omega(E) \ge 4$ factores primos congruentes con $1 \pmod{4}$.
+
+\section{Mecanismo cuadr\'atico en $\mathbb{Z}/p\mathbb{Z}$ y levantamiento entero}
+
+En el cuerpo finito $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$, la ecuaci\'on $x^2 + y^2 = 0$ equivale a
+$$x^2 = -y^2.$$
+Si $x \neq 0$, entonces necesariamente $y \neq 0$ (de lo contrario $x^2 = 0$, imposible en un cuerpo con $x \neq 0$). Dividiendo por $y^2$ resulta $(x y^{-1})^2 = -1$ en $\mathbb{F}_p^\times$, por lo que $-1$ ser\'ia un cuadrado en $\mathbb{F}_p^\times$. Sin embargo, por el criterio de Euler, $-1$ es residuo cuadr\'atico m\'odulo un primo impar $p$ si y solo si $(-1)^{(p-1)/2} = 1$, esto es, $p \equiv 1 \pmod{4}$. Bajo la hip\'otesis $p \equiv 3 \pmod{4}$, esta situaci\'on es imposible (en Mathlib, \path{ZMod.mod_four_ne_three_of_sq_eq_neg_sq} y su variante sim\'etrica cierran ambos casos por contradicci\'on), de donde $x = 0$ e $y = 0$.
+
+El Motor 1 (\path{levantamiento_entero_raices_nulas}) traslada este resultado al anillo $\mathbb{Z}$. Si $x, y \in \mathbb{Z}$ cumplen $p \mid x^2 + y^2$, al aplicar el homomorfismo can\'onico $\mathbb{Z} \to \mathbb{Z}/p\mathbb{Z}$ se obtiene $\bar{x}^2 + \bar{y}^2 = 0$ en $\mathbb{Z}/p\mathbb{Z}$. El Teorema \#11 fuerza $\bar{x} = \bar{y} = 0$, es decir $p \mid x$ y $p \mid y$. Escribiendo $x = pu$ e $y = pv$ con $u, v \in \mathbb{Z}$, resulta inmediatamente
+$$x^2 + y^2 = p^2(u^2 + v^2),$$
+luego $p^2 \mid x^2 + y^2$.
+
+\section{Descenso a profundidad arbitraria y aplicaci\'on a parejas m\'agicas}
+
+Iterando el levantamiento entero por inducci\'on sobre $k \in \mathbb{N}$ se obtiene el Motor 2 (\path{descenso_potencia_impar_primo_3mod4}): para todo primo $p \equiv 3 \pmod{4}$, todo $k \in \mathbb{N}$ y cualesquiera $x, y \in \mathbb{Z}$,
+$$p^{2k+1} \mid x^2 + y^2 \implies p^{k+1} \mid x \;\land\; p^{k+1} \mid y \;\land\; p^{2k+2} \mid x^2 + y^2.$$
+Este teorema certifica constructivamente la paridad universal de la valuaci\'on $p$-adica $v_p(x^2 + y^2)$: ning\'un entero con exponente impar en un primo $p \equiv 3 \pmod{4}$ puede representarse como suma de dos cuadrados enteros, y si $p^{2k+1}$ divide a $x^2 + y^2$, el factor $p^{k+1}$ se extrae de ambas ra\'ices a la vez.
+
+En el contexto espec\'ifico de los cuadrados m\'agicos $3 \times 3$, cada pareja opuesta completa $(x^2, y^2)$ satisface $x^2 + y^2 = 2e$ (Motor 3, \path{descenso_pareja_magica_primo_3mod4}). Si un primo $p \equiv 3 \pmod{4}$ divide al centro $e$, entonces $p \mid 2e = x^2 + y^2$, por lo que el Motor 1 fuerza $p \mid x$, $p \mid y$ y $p^2 \mid 2e$. Como $p \equiv 3 \pmod{4}$ es impar, $p^2 \equiv 1 \pmod{2}$ es coprimo con $2$, lo que permite cancelar el factor $2$ y concluir $p^2 \mid e$. En consecuencia, si el cuadrado m\'agico posee un factor primo inerte $p \equiv 3 \pmod{4}$ en el centro $E = c^2$, dicho primo divide obligatoriamente a todas las ra\'ices de las parejas completas, rompiendo la primitividad del cuadrado m\'agico en cuanto todas las l\'ineas centrales son cuadradas (caso $9/9$) o generando el descenso base de \path{FORMAL/CentroYCobertura.lean}.
+
+\section{Interpretaci\'on en $\mathbb{Z}[i]$ y enlace con el bloque base de MILO}
+
+Desde la perspectiva de la teor\'ia algebraica de n\'umeros, el Teorema \#11 refleja la inercia de los primos racionales $p \equiv 3 \pmod{4}$ en el anillo de enteros gaussianos $\mathbb{Z}[i] = \{a + bi : a, b \in \mathbb{Z}\}$, que es un dominio de factorizaci\'on \'unica. Como la norma de $a + bi$ es $N(a + bi) = a^2 + b^2$, que $p$ sea inerte equivale precisamente a que $p$ permanezca primo en $\mathbb{Z}[i]$, es decir, que el cociente $\mathbb{Z}[i]/(p)$ sea un cuerpo finito de $p^2$ elementos ($\mathbb{F}_{p^2}$) sin divisores de cero. Si existiesen $x, y \in \mathbb{Z}$ no ambos m\'ultiplos de $p$ con $p \mid x^2 + y^2 = (x + yi)(x - yi)$, el elemento $x + yi$ ser\'ia un divisor de cero en $\mathbb{Z}[i]/(p)$, lo cual es imposible.
+
+En el m\'odulo \path{FORMAL/CentroYCobertura.lean}, el Teorema \#11 se encadena directamente con el Teorema \#9 (\path{dos_parejas_completas}) y el Teorema \#10 (\path{centro_de_pareja}):
+\begin{enumerate}
+\item En un cuadrado $7/9$, $8/9$ o $9/9$, el principio del palomar (Teorema \#9) garantiza al menos dos parejas opuestas completas $(x_1^2, y_1^2)$ y $(x_2^2, y_2^2)$ alrededor del centro $E = c^2$.
+\item Cada pareja completa convierte $x_i^2 + y_i^2 = 2E$ en una representaci\'on $E = a_i^2 + b_i^2$ (Teorema \#10).
+\item Si alg\'un primo $p \equiv 3 \pmod{4}$ divide a $E$, el Teorema \#11 y sus motores fuerzan $p \mid x_i, y_i$ y $p \mid a_i, b_i$ en todas las parejas completas, as\'i como $p^2 \mid E$. En un cuadrado $9/9$ (donde las cuatro parejas centrales son completas), $p$ divide entonces a las nueve ra\'ices y $p^2$ divide a las nueve entradas, contradiciendo la primitividad del cuadrado m\'agico.
+\end{enumerate}
+
+Este encadenamiento demuestra por qu\'e todo centro primitivo $E = c^2$ de un cuadrado $9/9$ debe factorizar \'unicamente en primos congruentes con $1 \pmod{4}$ (puesto que $2$ tambi\'en se descarta por paridad de los cuadrados m\'odulo $4$ y $8$), fundamentando la estratificaci\'on del proyecto MILO en los niveles $N_1$, $N_2$, $N_3$ y $\omega(E) \ge 4$.
+
+\section{Necesidad de $p \equiv 3 \pmod{4}$ y contraste con primos $p \equiv 1 \pmod{4}$}
+
+La hip\'otesis $p \equiv 3 \pmod{4}$ es estrictamente necesaria y \'optima (Motor 4, \path{contraste_primos_1mod4_y_necesidad_11}). Para $p = 2$ (el \'unico primo ramificado en $\mathbb{Z}[i]$, donde $2 = -i(1+i)^2$) y para todo primo $p \equiv 1 \pmod{4}$ (los primos escindidos en $\mathbb{Z}[i]$, donde $p = \pi \bar{\pi}$ con $\pi = u + vi$ y $u^2 + v^2 = p$), la congruencia $x^2 + y^2 \equiv 0 \pmod{p}$ admite soluciones no nulas en $\mathbb{Z}/p\mathbb{Z}$. La Tabla~1 contrasta las clases de primos verificadas en Lean 4.36.0 y SymPy 1.14.0.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|r|c|l|l|}
+\hline
+\textbf{Primo $p$} & $p \bmod 4$ & \textbf{Tipo en $\mathbb{Z}[i]$} & \textbf{Comportamiento de $x^2 + y^2 = 0$ en $\mathbb{Z}/p\mathbb{Z}$} \\
+\hline
+$2$ & $2$ & Ramificado & Soluci\'on no nula: $1^2 + 1^2 \equiv 0 \pmod{2}$ \\
+$5$ & $1$ & Escindido & Soluci\'on no nula: $1^2 + 2^2 = 5 \equiv 0 \pmod{5}$ \\
+$13$ & $1$ & Escindido & Soluci\'on no nula: $2^2 + 3^2 = 13 \equiv 0 \pmod{13}$ \\
+$17$ & $1$ & Escindido & Soluci\'on no nula: $1^2 + 4^2 = 17 \equiv 0 \pmod{17}$ \\
+\hline
+$3, 7, 11, 19$ & $3$ & Inerte & \'Unica soluci\'on: $(x, y) = (0, 0)$ (Teorema \#11) \\
+\hline
+\end{tabular}
+\tablacaption{Contraste entre primos ramificados/escindidos e inertes verificado en Lean 4 y SymPy.}
+\end{center}
+
+Esta dicotom\'ia explica por qu\'e el cuadrado $7/9$ AB1 tiene centro $c = 425 = 5^2 \cdot 17$ (compuesto \'unicamente por primos $\equiv 1 \pmod{4}$) y por qu\'e toda la clasificaci\'on de MILO ($N_1, N_2, N_3$) se organiza seg\'un el n\'umero de factores primos distintos congruentes con $1 \pmod{4}$ que dividen al centro.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La verificaci\'on formal se organiz\'o en dos m\'odulos compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema11RaicesNulasModPrimo.lean}: extracto puro del Teorema \#11.
+\item \path{Teorema11RaicesNulasModPrimoVerificado.lean}: motores estructurales y teorema maestro.
+\end{itemize}
+Ambos m\'odulos compilaron con \path{EXIT_CODE_1 = 0} y \path{EXIT_CODE_2 = 0}, \path{0 sorry}, \path{0 sorryAx}, sin \path{native_decide} y dependiendo \'unicamente de axiomas est\'andar, como resume la Tabla~2.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.8cm}|p{5.2cm}|p{3.9cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{raices_nulas_mod_primo} & Teorema \#11 oficial en $\mathbb{Z}/p\mathbb{Z}$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{levantamiento_entero_raices_nulas} & Motor 1: $p \mid x^2+y^2 \Rightarrow p \mid x, y \land p^2 \mid x^2+y^2$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{descenso_potencia_impar_primo_3mod4} & Motor 2: descenso inductivo $p^{2k+1} \to p^{2k+2}$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{descenso_pareja_magica_primo_3mod4} & Motor 3: descenso sobre $x^2 + y^2 = 2e$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{contraste_primos_1mod4_y_necesidad_11} & Motor 4: contraejemplos en $p \in \{2, 5, 13, 17\}$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{instancias_primos_inertes_11} & Motor 5: instancias para $p \in \{3, 7, 11, 19\}$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{teorema_11_maestro} & S\'intesis unificada del paquete. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal y auditor\'ia de axiomas en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain2019} T.~R.~Cain, \emph{Magic squares of squares}, manuscrito t\'ecnico (2019).
+\bibitem{romeyamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3 \times 3$ magic square of squares problem}, prepublicaci\'on arXiv:2303.11127 (2023).
+\bibitem{auelsinger2024} A.~Auel y M.~Singer, \emph{Magic squares of squares and rational points on surfaces}, notas de investigaci\'on (2024).
+\bibitem{milo_fuente} G.~A.~Rojas Avil\'es, \emph{M\'odulo base de centro y cobertura}, \path{FORMAL/CentroYCobertura.lean} (l\'ineas 26--35), Proyecto MILO.
+\bibitem{milo_demo} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#11 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_11.pdf} (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,16 @@
+﻿=== VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — TEOREMA #11 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-22 11:44:31
+MODULO_1: Teorema11RaicesNulasModPrimo.lean
+'Milo.raices_nulas_mod_primo' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+
+MODULO_2: Teorema11RaicesNulasModPrimoVerificado.lean
+'Milo.raices_nulas_mod_primo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Milo.levantamiento_entero_raices_nulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Milo.descenso_potencia_impar_primo_3mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Milo.descenso_pareja_magica_primo_3mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Milo.contraste_primos_1mod4_y_necesidad_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Milo.instancias_primos_inertes_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Milo.teorema_11_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0

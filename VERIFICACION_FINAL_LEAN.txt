@@ -1,0 +1,33 @@
+VERIFICACION FORMAL EN LEAN 4.36.0 + MATHLIB — TEOREMA #11 DE MILO
+====================================================================
+
+Proyecto: MILO — Cuadrados Magicos 3x3 de Cuadrados Perfectos (9/9)
+Autor: Guillermo Antonio Rojas Aviles (Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-22
+Identificador oficial: Teorema #11 (`Milo.raices_nulas_mod_primo`)
+Fuente en repositorio MILO: FORMAL/CentroYCobertura.lean (lineas 26-35)
+
+1. ARCHIVOS LEAN 4 CERTIFICADOS
+   - Extracto puro: Teorema11RaicesNulasModPrimo.lean
+   - Objetivo Lake estructural: Teorema11RaicesNulasModPrimoVerificado.lean
+   - Toolchain: leanprover/lean4:v4.36.0
+   - Compilacion en serie: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS=0
+
+2. RESULTADO DE COMPILACION Y AUDITORIA
+   - EXIT_CODE_1 (Teorema11RaicesNulasModPrimo.lean): 0
+   - EXIT_CODE_2 (Teorema11RaicesNulasModPrimoVerificado.lean): 0
+   - Errores: 0
+   - Advertencias: 0
+   - sorry / sorryAx: 0
+   - native_decide: 0
+   - Axiomas detectados (#print axioms): ver verificacion_lean_registro.txt
+     (exclusivamente axiomas estandar de Lean 4: propext, Classical.choice, Quot.sound)
+
+3. VERIFICACION INDEPENDIENTE EN ARITMETICA EXACTA (SYMPY 1.14.0)
+   - Script: PRUEBAS/verificar_teorema_11_sympy.py
+   - Resultado: ALL_OK (primos inertes {3,7,11,19,23}, contraejemplos {2,5,13,17,29} y descenso par)
+
+4. ALCANCE HONESTO
+   Cierra incondicionalmente el primer paso del descenso y la paridad de valuacion p-adica
+   para todo primo p == 3 (mod 4) en sumas de dos cuadrados y parejas x^2 + y^2 = 2e.
+   No cierra globalmente N3 ni 9/9 para omega(E) >= 4.
